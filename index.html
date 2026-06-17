@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unique Tailor - King of School Dresses</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary-blue: #0A3663;
+            --gold: #D4AF37;
+            --light-bg: #F4F7FA;
+            --white: #ffffff;
+            --dark: #333333;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .text-blue { color: var(--primary-blue); }
+        .text-gold { color: var(--gold); }
+        .text-center { text-align: center; }
+
+        /* Top Header */
+        .top-header {
+            background: linear-gradient(135deg, #051937, #0a3663);
+            color: var(--white);
+            text-align: center;
+            padding: 15px 0;
+        }
+        .top-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--primary-blue);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar .logo {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        .nav-links li a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 5px 15px;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        .nav-links li a:hover {
+            color: var(--gold);
+        }
+        .menu-toggle {
+            color: var(--white);
+            font-size: 1.5rem;
+            display: none;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: #ffffff;
+            padding: 60px 0;
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+        }
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        .badge {
+            background-color: #FFF3CD;
+            color: #856404;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .hero-text h2 {
+            font-size: 3rem;
+            margin: 15px 0;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .hero-btns {
+            margin-top: 25px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-right: 15px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+        .btn-primary { background-color: var(--primary-blue); color: var(--white); border: 2px solid var(--primary-blue); }
+        .btn-primary:hover { background-color: #051937; border-color: #051937; }
+        .btn-secondary { background-color: var(--white); color: var(--primary-blue); border: 2px solid var(--primary-blue); }
+        .btn-secondary:hover { background-color: var(--primary-blue); color: var(--white); }
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Stats Section */
+        .stats {
+            background-color: var(--white);
+            padding: 40px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 1px solid #eee;
+        }
+        .stats-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
+            text-align: center;
+        }
+        .stat-card {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px;
+        }
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+        .stat-card h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #222;
+        }
+
+        /* Outlets Section */
+        .outlets { padding: 60px 0; }
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+        .grid-5 {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+        .outlet-card {
+            background: var(--white);
+            padding: 25px 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            flex: 1;
+            min-width: 180px;
+            max-width: 220px;
+            border-bottom: 4px solid var(--gold);
+        }
+        .outlet-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+        .badge-blue {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 10px 30px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        /* Dual Grid Section (Clients + Form) */
+        .clients-partner { padding: 40px 0 80px 0; }
+        .dual-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .clients-box {
+            flex: 1.2;
+            min-width: 320px;
+            background: var(--white);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .form-box {
+            flex: 0.8;
+            min-width: 320px;
+            background: var(--white);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #e1e8ed;
+        }
+        .sub-title {
+            font-size: 1.4rem;
+            color: var(--primary-blue);
+            font-weight: 700;
+            border-left: 4px solid var(--gold);
+            padding-left: 10px;
+        }
+        .schools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .school-logo {
+            text-align: center;
+            padding: 20px 10px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 130px;
+            background: #fafafa;
+        }
+        .school-logo i { font-size: 2.2rem; color: var(--gold); margin-bottom: 8px; }
+        .btn-blue-light {
+            width: 100%;
+            background-color: #E6F0FA;
+            color: var(--primary-blue);
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        /* Form Styles */
+        .form-box h3 {
+            font-size: 1.4rem;
+            color: var(--primary-blue);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .hindi-text { color: #28a745; font-weight: bold; margin-bottom: 20px; font-size: 1.1rem; }
+        .form-features { list-style: none; margin-bottom: 25px; }
+        .form-features li { margin-bottom: 10px; font-size: 0.95rem; display: flex; align-items: center; }
+        .form-features i { color: #28a745; margin-right: 10px; font-size: 1.1rem; }
+        .partner-form input, .partner-form select, .partner-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+        .partner-form input:focus, .partner-form select:focus, .partner-form textarea:focus {
+            border-color: var(--primary-blue);
+        }
+        .btn-submit {
+            width: 100%;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover {
+            background-color: #051937;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #051937;
+            color: var(--white);
+            padding: 50px 0;
+            text-align: center;
+        }
+        .footer-title {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        .footer-item {
+            flex: 1;
+            min-width: 200px;
+            max-width: 250px;
+        }
+        .footer-item i { font-size: 2rem; color: var(--gold); margin-bottom: 15px; display: block; }
+        .footer-item p { font-size: 1rem; }
+
+        /* --- Responsive Media Queries --- */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background-color: var(--primary-blue);
+                position: absolute;
+                top: 62px;
+                left: 0;
+                padding: 20px;
+                border-top: 1px solid rgba(255,255,255,0.1);
+            }
+            .nav-links.active { display: flex; }
+            .nav-links li { margin: 12px 0; text-align: center; }
+            .hero-text h2 { font-size: 2.2rem; }
+            .hero-text { text-align: center; }
+            .hero-btns { display: flex; flex-direction: column; align-items: center; }
+            .btn { margin-right: 0; width: 100%; max-width: 300px; }
+            .top-header h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Header / Announcement -->
+    <header class="top-header">
+        <div class="container">
+            <h1><i class="fa-solid fa-crown text-gold"></i> Unique Tailor</h1>
+            <p>Leading Since 1992 | Bihar's Trusted Name in School Uniforms</p>
+        </div>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">Unique Tailor</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Our Outlets</a></li>
+                <li><a href="#">Our Clients</a></li>
+                <li><a href="#">Partnership</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <span class="badge">Leading Since 1992</span>
+                <h2>King of <br><span class="text-blue">School Dresses</span></h2>
+                <p>32+ Years of Trust. Premium Quality. 100+ Schools. 15+ Outlets. One Promise - Best Quality, Every Time.</p>
+                <div class="hero-btns">
+                    <a href="#" class="btn btn-primary"><i class="fa-solid fa-phone"></i> Contact Us</a>
+                    <a href="#" class="btn btn-secondary"><i class="fa-solid fa-handshake"></i> Become a Partner</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- Placeholder SVG Image representing uniform/students -->
+                <svg width="100%" height="320" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="500" height="400" fill="#E6F0FA" rx="15"/>
+                    <circle cx="180" cy="180" r="60" fill="#0A3663"/>
+                    <circle cx="320" cy="180" r="60" fill="#D4AF37"/>
+                    <path d="M120 340 C120 260, 240 260, 240 340 Z" fill="#0A3663"/>
+                    <path d="M260 340 C260 260, 380 260, 380 340 Z" fill="#D4AF37"/>
+                    <text x="250" y="380" font-family="Arial" font-size="20" fill="#0A3663" font-weight="bold" text-anchor="middle">Unique Tailor Uniforms</text>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container stats-grid">
+            <div class="stat-card">
+                <i class="fa-solid fa-calendar-days"></i>
+                <h3>1992</h3>
+                <p>Leading Since</p>
+            </div>
+            <div class="stat-card">
+                <i class="fa-solid fa-shop"></i>
+                <h3>15+</h3>
+                <p>Outlets Across Bihar</p>
+            </div>
+            <div class="stat-card">
+                <i class="fa-solid fa-users"></i>
+                <h3>100+</h3>
+                <p>Trusted School Clients</p>
+            </div>
+            <div class="stat-card">
+                <i class="fa-solid fa-award"></i>
+                <h3>Premium</h3>
+                <p>Quality Never Compromise</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Outlets Section -->
+    <section class="outlets">
+        <div class="container">
+            <h2 class="section-title">OUR OUTLETS</h2>
+            <div class="grid-5">
+                <div class="outlet-card"><h3>Ara</h3><p><i class="fa-solid fa-location-dot text-blue"></i> Head Office</p></div>
+                <div class="outlet-card"><h3>Patna</h3><p><i class="fa-solid fa-location-dot text-blue"></i> Boring Road</p></div>
+                <div class="outlet-card"><h3>Bhagalpur</h3><p><i class="fa-solid fa-location-dot text-blue"></i> Dr. R.P. Road</p></div>
+                <div class="outlet-card"><h3>Gaya</h3><p><i class="fa-solid fa-location-dot text-blue"></i> Station Road</p></div>
+                <div class="outlet-card"><h3>Muzaffarpur</h3><p><i class="fa-solid fa-location-dot text-blue"></i> Mithanpura</p></div>
+            </div>
+            <div class="text-center" style="margin-top: 35px;">
+                <span class="badge-blue">15+ Outlets Across Bihar</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients & Partner Section -->
+    <section class="clients-partner">
+        <div class="container dual-grid">
+            <!-- Left: School Clients -->
+            <div class="clients-box">
+                <h3 class="sub-title">100+ TRUSTED SCHOOL CLIENTS</h3>
+                <div class="schools-grid">
+                    <div class="school-logo"><i class="fa-solid fa-school"></i><p>D.A.V. Patna</p></div>
+                    <div class="school-logo"><i class="fa-solid fa-school"></i><p>Sainik School</p></div>
+                    <div class="school-logo"><i class="fa-solid fa-school"></i><p>St. Xavier's</p></div>
+                    <div class="school-logo"><i class="fa-solid fa-school"></i><p>Don Bosco</p></div>
+                    <div class="school-logo"><i class="fa-solid fa-school"></i><p>Radiant Public</p></div>
+                </div>
+                <button class="btn-blue-light">and 100+ More Schools Across Bihar</button>
+            </div>
+
+            <!-- Right: Partner Form -->
+            <div class="form-box">
+                <h3>PARTNER WITH UNIQUE TAILOR</h3>
+                <p class="hindi-text">विश्वास का रिश्ता, गुणवत्ता की गारंटी।</p>
+                <ul class="form-features">
+                    <li><i class="fa-solid fa-circle-check"></i> Bulk Supply for Schools</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Premium Quality Fabrics</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Timely Delivery Guarantee</li>
+                </ul>
+                <form class="partner-form" onsubmit="alert('Inquiry Submitted Successfully!'); return false;">
+                    <input type="text" placeholder="School Name*" required>
+                    <input type="text" placeholder="Contact Person*" required>
+                    <input type="tel" placeholder="Mobile Number*" required>
+                    <select required>
+                        <option value="">Select District*</option>
+                        <option value="patna">Patna</option>
+                        <option value="gaya">Gaya</option>
+                        <option value="muzaffarpur">Muzaffarpur</option>
+                        <option value="ara">Ara</option>
+                        <option value="bhagalpur">Bhagalpur</option>
+                    </select>
+                    <textarea placeholder="Your Requirement / Message*" rows="3" required></textarea>
+                    <button type="submit" class="btn-submit">Send Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Why Choose Us -->
+    <footer class="footer">
+        <div class="container">
+            <h3 class="footer-title">Why Choose Unique Tailor?</h3>
+            <div class="footer-grid">
+                <div class="footer-item"><i class="fa-solid fa-crown"></i><p>32+ Years of Experience</p></div>
+                <div class="footer-item"><i class="fa-solid fa-medal"></i><p>Never Compromise with Quality</p></div>
+                <div class="footer-item"><i class="fa-solid fa-handshake"></i><p>100+ Trusted School Partners</p></div>
+                <div class="footer-item"><i class="fa-solid fa-location-crosshairs"></i><p>15+ Outlets Across Bihar</p></div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
